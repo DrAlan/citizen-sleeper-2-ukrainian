@@ -1,0 +1,137 @@
+PASS 1  Unique edition pairs
+PASS 2  All 76 archived pairs recognized for installation and recovery
+PASS 3  No cross-release false matches in 5776 lookups
+PASS 4  Identify unknown UI file
+PASS 5  Identify unknown story file
+PASS 6  Missing exe
+PASS 7  Quoted manual input and null handling
+PASS 8  Quoted Steam path reaches library discovery
+PASS 9  Ignore a stray EXE without game data
+PASS 10  Unicode Steam library and custom manifest
+PASS 11  Direct registered install location
+PASS 12  Standard secondary drive layout without registry or VDF
+PASS 13  Stale manifest does not hide standard directory
+PASS 14  Ambiguous matches offered for explicit selection
+PASS 15  Duplicate paths merged
+PASS 16  Alternative config metadata
+PASS 17  Nested modern VDF
+PASS 18  Legacy numeric VDF
+PASS 19  No auto-selection of remote or relative paths
+PASS 20  Fallback after invalid metadata is read-only
+PASS 21  Refuse 32-bit PE
+PASS 22  Refuse changed resources
+PASS 23  No directory traversal
+PASS 24  Unknown proxy
+PASS 25  Preflight did not write
+PASS 26  Other loader
+PASS 27  Clean install and stable preview
+PASS 28  Change after preview
+PASS 29  Conflict during backup
+PASS 30  Interrupted transaction detected
+PASS 31  Rollback restored missing files
+PASS 32  Corrupt last payload after staging triggers automatic rollback
+PASS 33  Automatic rollback completed and journal finalized
+PASS 34  Every installed byte matches embedded content
+PASS 35  Idempotent
+PASS 36  Protect local edits
+PASS 37  Do not delete edited files
+PASS 38  Detect renamed duplicate
+PASS 39  Protect other mod on full removal
+PASS 40  Translation-only removal displays its own plugin folder
+PASS 41  Remove mod only
+PASS 42  Removal after game update + other mod preserved
+PASS 43  Every installed byte matches embedded content
+PASS 44  Full removal retains config
+PASS 45  Every installed byte matches embedded content
+PASS 46  Cleanup not available for mod-only removal
+PASS 47  Preserve all five runtime files by default
+PASS 48  Correct Windows target display with lower-case drive, trailing separator and Ukrainian names
+PASS 49  Full removal preview and confirmation point to BepInEx, not game root
+PASS 50  Full removal separately identifies only planned game-root files
+PASS 51  Retained files identified relative to full BepInEx path
+PASS 52  Remove known empty folders and report retained files
+PASS 53  A second full removal without opt-in does not clean settings
+PASS 54  No cleanup without same-path ownership history
+PASS 55  No cleanup with an incomplete prior receipt
+PASS 56  Remnants blocked by another plugin
+PASS 57  Remnants blocked by unknown settings
+PASS 58  Five Windows-style relative file names in cleanup preview and confirmation
+PASS 59  Cleanup displays only the BepInEx folder and its relative entries
+PASS 60  Preview tied to exact runtime bytes
+PASS 61  Reject changed local cache
+PASS 62  No deletion after changed cache
+PASS 63  Recovery rejects unrelated cache names
+PASS 64  Runtime file recovery recognized
+PASS 65  Interrupted cleanup restored all five backup bytes
+PASS 66  Runtime-only cleanup removed empty BepInEx tree and preserved root changelog
+PASS 67  Five byte-exact backups for opt-in cleanup
+PASS 68  27 payload plus five optional files in one transaction
+PASS 69  Combined removal shows both groups of targets
+PASS 70  Complete clean removal after a fresh install
+PASS 71  No wildcard cleanup, no removal of unknown folders
+PASS 72  Reuse 5.4.23.5
+PASS 73  Never remove an existing loader
+PASS 74  Opt-in cannot remove a pre-existing loader
+PASS 75  Existing loader byte-identical
+PASS 76  Unknown plugin at expected path
+PASS 77  Recognized archived pair and plugin Гекспорт 2d
+PASS 78  All three originals backed up Гекспорт 2d
+PASS 79  Installed revision 60, original loader unchanged Гекспорт 2d
+PASS 80  Protect mismatched genuine versions on disk
+PASS 81  Conflicting pair intact
+PASS 82  Recognized archived pair and plugin Far Spindle 6a
+PASS 83  All three originals backed up Far Spindle 6a
+PASS 84  Installed revision 60, original loader unchanged Far Spindle 6a
+PASS 85  Recognized archived pair and plugin Far Spindle 42
+PASS 86  Recover interrupted archive upgrade
+PASS 87  Both earlier texts restored
+PASS 88  All three originals backed up Far Spindle 42
+PASS 89  Installed revision 60, original loader unchanged Far Spindle 42
+PASS 90  Legacy upgrade preview
+PASS 91  Rollback in-place upgrade after new texts were written
+PASS 92  Old translation and old plugin restored
+PASS 93  Upgrade + exact previous DLL backup
+PASS 94  Beta 2 upgrade changes only the exact previous DLL
+PASS 95  Beta 2 plugin backed up and new receipt readable
+PASS 96  Original manual texts retained after upgrade removal
+PASS 97  Reuse existing 5.4.23.6
+PASS 98  Reject modified loader configuration
+PASS 99  No game file changes
+PASS 100  Tampered recovery path
+ALL TESTS PASSED
+
+Beta 7 verification
+- Cross-version check using beta 6 and beta 7 installer assemblies: five remaining runtime files backed up and removed, root changelog retained. Tested the default removal of 27 files and opt-in removal of 32 files.
+- Tests executed on Linux/Mono against game files in temporary fixtures.
+  No live Windows registry, game launch or test of Windows PowerShell.
+- Verified the compiled installer's edition matcher against paired SHA-256
+  values from 76 original project archives (74 distinct story hashes, 64 UI).
+  It matched all expected names and rejected the other 4660 pairings.
+- The extended tests used original texts from Hexport 2d and Far Spindle 6a,
+  42, 59 and 60. The legacy DLLs were compiled from 0.5.2 and 0.5.3 sources.
+  Backups and simulated interruption recovery were compared byte for byte.
+- The 27 game payload files are identical to those in beta 6.
+- Setup targets the official Microsoft .NET Framework 4.7.2 reference set.
+- The unchanged plugin 0.6.1 and texts are covered by the prior runtime data tests.
+
+CS2-UA-Setup-0.60.0-beta.7-x64.exe -> mscorlib,System.IO.Compression,System,System.Core,System.Windows.Forms,System.Drawing
+types 165 members 370 missing 0
+CS2Ukrainian.dll -> mscorlib,BepInEx,Newtonsoft.Json,Assembly-CSharp-firstpass,UnityEngine.CoreModule,UnityEngine.UI,Unity.TextMeshPro,0Harmony,UnityEngine.UIModule,System.Core,Assembly-CSharp,Ink-Libraries
+types 50 members 126 missing 0
+MATCH PluginSHA 65
+MATCH Plugin 32256
+MATCH Loader 642076
+MATCH Story 4015493
+MATCH UI 1707527
+MATCH DoorstopSource 111849
+MATCH Licenses 34028
+Void Main() SetupUA.Package
+Package files from official installer: 27
+CS2-UA-Setup-0.60.0-beta.7-x64, Version=0.60.0.7, Culture=neutral, PublicKeyToken=null
+Actual EXE accepted 76 valid pairs and rejected 4660 unlisted pairs.
+
+System.Drawing smoke test using DejaVu Sans on Linux. No native Windows input or desktop test.
+Install -> Установити або оновити переклад | Додати BepInEx за потреби
+Remove -> Видалити лише переклад | Залишити BepInEx
+Full -> Видалити переклад і BepInEx | Якщо його додав установник
+PASS 24 renders from the Windows binary at 100, 125, 150 and 200%. Verified all three mappings, label widths, selection dots and borders.

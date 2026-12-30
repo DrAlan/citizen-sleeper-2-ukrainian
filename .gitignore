@@ -1,0 +1,8 @@
+/build/
+*.dll
+*.exe
+*.pdb
+*.log
+*.assets
+*.sav
+/BepInEx*.zip
