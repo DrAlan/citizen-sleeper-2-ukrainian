@@ -38,6 +38,8 @@ if ($Bep6) {
 }
 $dest = Join-Path $build 'CS2Ukrainian'
 $null = New-Item -ItemType Directory -Path (Join-Path $dest 'translations')
+$codeLicense = Join-Path $build 'LICENSE.md'
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'LICENSE.md') -Destination $codeLicense
 if ($Bep5 -or (!$Core -and $Bep6)) {
     $refs = Join-Path $build 'local-references'
     $archive = if ($Bep5) { $Bep5 } else { $Bep6 }
@@ -94,6 +96,6 @@ if ($RunTests) {
 $pack = Join-Path $build 'PackFull.exe'
 $full = Join-Path $build 'CS2-UA-Full-0.60.0-beta.7-x64.zip'
 Invoke-LocalCompile ($flags + @('/target:exe','/main:PackFull',"/out:$pack","$PSScriptRoot\Tools\PackFull.cs"))
-& $pack "$PSScriptRoot\README-Full-UA.txt" $full
+& $pack "$PSScriptRoot\README-Full-UA.txt" $full $codeLicense
 if ($LASTEXITCODE -ne 0) { throw 'Failed to prepare full ZIP.' }
 Get-FileHash -LiteralPath $full -Algorithm SHA256

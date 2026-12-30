@@ -16,10 +16,15 @@ class PackFull
     }
     static void Main(string[] args)
     {
+        if (args.Length != 3)
+            throw new ArgumentException("Expected the README path, output ZIP path and LICENSE.md path.");
+        byte[] license = File.ReadAllBytes(args[2]);
+        if (license.Length == 0) throw new InvalidDataException("Empty LICENSE.md");
         var package=new Package();
         var contents=new Dictionary<string,byte[]>();
         string doc=File.ReadAllText(args[0]).Replace("\r\n","\n").Replace("\n","\r\n");
         contents.Add("README-UA.txt",Encoding.UTF8.GetBytes("\uFEFF"+doc));
+        contents.Add("LICENSE.md",license);
         foreach(string key in package.Files.Keys.OrderBy(n=>n,StringComparer.Ordinal))
             contents.Add("Game/"+key,package.Files[key]);
         var checks=new StringBuilder();
